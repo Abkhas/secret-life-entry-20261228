@@ -22,6 +22,13 @@ byte: re-rendering in the grader risks a different picture than the
 one eye-checked here, and the gate only asks for a whole PNG/JPEG
 of at most 1 MiB and 1024x1024. The program verifies those bounds
 before writing so a bad swap fails loudly instead of silently.
+
+Revision after eye-check: the 1024 render PNG weighed 1,115,316
+bytes, over the 1 MiB gate, so the committed image is the same
+render resized to 896x896 (938,500 bytes) - no visible loss at
+judge size, and the thumbnail still reads robot, bed, glowing
+spinner in one glance. A tighter crop was tried and rejected: it
+cut the moon and clock that sell the 3 a.m. secret.
 """
 
 import os
